@@ -66,14 +66,19 @@
                     <a href="#authenticating-requests">Authenticating requests</a>
                 </li>
                             </ul>
-                    <ul id="tocify-header-endpoints" class="tocify-header">
-                <li class="tocify-item level-1" data-unique="endpoints">
-                    <a href="#endpoints">Endpoints</a>
+                    <ul id="tocify-header-products" class="tocify-header">
+                <li class="tocify-item level-1" data-unique="products">
+                    <a href="#products">Products</a>
                 </li>
-                                    <ul id="tocify-subheader-endpoints" class="tocify-subheader">
-                                                    <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-products">
-                                <a href="#endpoints-GETapi-v1-products">GET api/v1/products</a>
+                                    <ul id="tocify-subheader-products" class="tocify-subheader">
+                                                    <li class="tocify-item level-2" data-unique="products-filtering">
+                                <a href="#products-filtering">Filtering</a>
                             </li>
+                                                            <ul id="tocify-subheader-products-filtering" class="tocify-subheader">
+                                                                            <li class="tocify-item level-3" data-unique="products-GETapi-v1-products">
+                                            <a href="#products-GETapi-v1-products">Get filtered products</a>
+                                        </li>
+                                                                    </ul>
                                                                         </ul>
                             </ul>
             </div>
@@ -85,7 +90,7 @@
     </ul>
 
     <ul class="toc-footer" id="last-updated">
-        <li>Last updated: April 23, 2026</li>
+        <li>Last updated: April 24, 2026</li>
     </ul>
 </div>
 
@@ -104,16 +109,20 @@ You can switch the language used with the tabs at the top right (or from the nav
         <h1 id="authenticating-requests">Authenticating requests</h1>
 <p>This API is not authenticated.</p>
 
-        <h1 id="endpoints">Endpoints</h1>
+        <h1 id="products">Products</h1>
 
     
 
-                                <h2 id="endpoints-GETapi-v1-products">GET api/v1/products</h2>
+                        <h2 id="products-filtering">Filtering</h2>
+                                        <p>
+                    <p>Get filtered products with optional parameters and sorting.</p>
+                </p>
+                                        <h2 id="products-GETapi-v1-products">Get filtered products</h2>
 
 <p>
 </p>
 
-
+<p>Retrieve a list of products with optional filtering by category, price range, and availability.</p>
 
 <span id="example-requests-GETapi-v1-products">
 <blockquote>Example request:</blockquote>
@@ -121,7 +130,7 @@ You can switch the language used with the tabs at the top right (or from the nav
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost/api/v1/products" \
+    --get "http://localhost/api/v1/products?q=Laptop&amp;category=1&amp;price_from=100&amp;price_to=1000&amp;in_stock=1&amp;rating_from=4&amp;sort=price_desc" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
 
@@ -130,6 +139,18 @@ You can switch the language used with the tabs at the top right (or from the nav
     <pre><code class="language-javascript">const url = new URL(
     "http://localhost/api/v1/products"
 );
+
+const params = {
+    "q": "Laptop",
+    "category": "1",
+    "price_from": "100",
+    "price_to": "1000",
+    "in_stock": "1",
+    "rating_from": "4",
+    "sort": "price_desc",
+};
+Object.keys(params)
+    .forEach(key =&gt; url.searchParams.append(key, params[key]));
 
 const headers = {
     "Content-Type": "application/json",
@@ -148,145 +169,58 @@ fetch(url, {
             <blockquote>
             <p>Example response (200):</p>
         </blockquote>
-                <details class="annotation">
-            <summary style="cursor: pointer;">
-                <small onclick="textContent = parentElement.parentElement.open ? 'Show headers' : 'Hide headers'">Show headers</small>
-            </summary>
-            <pre><code class="language-http">cache-control: no-cache, private
-content-type: application/vnd.api+json
-access-control-allow-origin: *
- </code></pre></details>         <pre>
+                <pre>
 
 <code class="language-json" style="max-height: 300px;">{
-    &quot;current_page&quot;: 1,
-    &quot;data&quot;: [
-        {
-            &quot;id&quot;: 6,
-            &quot;name&quot;: &quot;монитор&quot;,
-            &quot;price&quot;: &quot;45212.00&quot;,
-            &quot;category_id&quot;: 2,
-            &quot;in_stock&quot;: false,
-            &quot;rating&quot;: 9,
-            &quot;created_at&quot;: &quot;2026-04-23T19:26:01.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-04-23T19:26:01.000000Z&quot;,
-            &quot;category&quot;: {
-                &quot;id&quot;: 2,
-                &quot;name&quot;: &quot;электроника&quot;,
-                &quot;created_at&quot;: &quot;2026-04-23T19:20:32.000000Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-04-23T19:20:32.000000Z&quot;
-            }
-        },
-        {
-            &quot;id&quot;: 5,
-            &quot;name&quot;: &quot;процессор&quot;,
-            &quot;price&quot;: &quot;12345.00&quot;,
-            &quot;category_id&quot;: 2,
-            &quot;in_stock&quot;: true,
-            &quot;rating&quot;: 4,
-            &quot;created_at&quot;: &quot;2026-04-23T19:25:02.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-04-23T19:25:02.000000Z&quot;,
-            &quot;category&quot;: {
-                &quot;id&quot;: 2,
-                &quot;name&quot;: &quot;электроника&quot;,
-                &quot;created_at&quot;: &quot;2026-04-23T19:20:32.000000Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-04-23T19:20:32.000000Z&quot;
-            }
-        },
-        {
-            &quot;id&quot;: 4,
-            &quot;name&quot;: &quot;телефон&quot;,
-            &quot;price&quot;: &quot;12345.00&quot;,
-            &quot;category_id&quot;: 2,
-            &quot;in_stock&quot;: true,
-            &quot;rating&quot;: 6,
-            &quot;created_at&quot;: &quot;2026-04-23T19:24:22.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-04-23T19:24:22.000000Z&quot;,
-            &quot;category&quot;: {
-                &quot;id&quot;: 2,
-                &quot;name&quot;: &quot;электроника&quot;,
-                &quot;created_at&quot;: &quot;2026-04-23T19:20:32.000000Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-04-23T19:20:32.000000Z&quot;
-            }
-        },
-        {
-            &quot;id&quot;: 3,
-            &quot;name&quot;: &quot;полуботинки&quot;,
-            &quot;price&quot;: &quot;2145.00&quot;,
-            &quot;category_id&quot;: 1,
-            &quot;in_stock&quot;: false,
-            &quot;rating&quot;: 7,
-            &quot;created_at&quot;: &quot;2026-04-23T19:23:33.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-04-23T19:23:33.000000Z&quot;,
-            &quot;category&quot;: {
-                &quot;id&quot;: 1,
-                &quot;name&quot;: &quot;одежда&quot;,
-                &quot;created_at&quot;: &quot;2026-04-23T19:20:16.000000Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-04-23T19:20:16.000000Z&quot;
-            }
-        },
-        {
-            &quot;id&quot;: 2,
-            &quot;name&quot;: &quot;кепка&quot;,
-            &quot;price&quot;: &quot;500.00&quot;,
-            &quot;category_id&quot;: 1,
-            &quot;in_stock&quot;: true,
-            &quot;rating&quot;: 9,
-            &quot;created_at&quot;: &quot;2026-04-23T19:22:57.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-04-23T19:22:57.000000Z&quot;,
-            &quot;category&quot;: {
-                &quot;id&quot;: 1,
-                &quot;name&quot;: &quot;одежда&quot;,
-                &quot;created_at&quot;: &quot;2026-04-23T19:20:16.000000Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-04-23T19:20:16.000000Z&quot;
-            }
-        },
-        {
-            &quot;id&quot;: 1,
-            &quot;name&quot;: &quot;брюки&quot;,
-            &quot;price&quot;: &quot;1233.00&quot;,
-            &quot;category_id&quot;: 1,
-            &quot;in_stock&quot;: true,
-            &quot;rating&quot;: 5,
-            &quot;created_at&quot;: &quot;2026-04-23T19:25:16.000000Z&quot;,
-            &quot;updated_at&quot;: &quot;2026-04-23T19:25:16.000000Z&quot;,
-            &quot;category&quot;: {
-                &quot;id&quot;: 1,
-                &quot;name&quot;: &quot;одежда&quot;,
-                &quot;created_at&quot;: &quot;2026-04-23T19:20:16.000000Z&quot;,
-                &quot;updated_at&quot;: &quot;2026-04-23T19:20:16.000000Z&quot;
-            }
-        }
-    ],
-    &quot;first_page_url&quot;: &quot;http://localhost/api/v1/products?page=1&quot;,
-    &quot;from&quot;: 1,
-    &quot;last_page&quot;: 1,
-    &quot;last_page_url&quot;: &quot;http://localhost/api/v1/products?page=1&quot;,
-    &quot;links&quot;: [
-        {
-            &quot;url&quot;: null,
-            &quot;label&quot;: &quot;&amp;laquo; Previous&quot;,
-            &quot;page&quot;: null,
-            &quot;active&quot;: false
-        },
-        {
-            &quot;url&quot;: &quot;http://localhost/api/v1/products?page=1&quot;,
-            &quot;label&quot;: &quot;1&quot;,
-            &quot;page&quot;: 1,
-            &quot;active&quot;: true
-        },
-        {
-            &quot;url&quot;: null,
-            &quot;label&quot;: &quot;Next &amp;raquo;&quot;,
-            &quot;page&quot;: null,
-            &quot;active&quot;: false
-        }
-    ],
-    &quot;next_page_url&quot;: null,
-    &quot;path&quot;: &quot;http://localhost/api/v1/products&quot;,
-    &quot;per_page&quot;: 20,
-    &quot;prev_page_url&quot;: null,
-    &quot;to&quot;: 6,
-    &quot;total&quot;: 6
+  &quot;current_page&quot;: 1,
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Laptop&quot;,
+      &quot;price&quot;: 999.99,
+      &quot;category_id&quot;: 2,
+      &quot;in_stock&quot;: 1,
+      &quot;rating&quot;: 4,
+      &quot;created_at&quot;: &quot;2026-04-24T00:00:00.000000Z&quot;,
+      &quot;updated_at&quot;: &quot;2026-04-24T00:00:00.000000Z&quot;
+      &quot;category&quot;: {
+         &quot;id&quot;: 2,
+         &quot;name&quot;: &quot;Electronics&quot;,
+         &quot;created_at&quot;: &quot;2026-04-24T00:00:00.000000Z&quot;,
+         &quot;updated_at&quot;: &quot;2026-04-24T00:00:00.000000Z&quot;
+      }
+    }
+  ],
+  &quot;first_page_url&quot;: &quot;http://localhost/api/v1/products?page=1&quot;,
+  &quot;from&quot;: 1,
+  &quot;last_page&quot;: 1,
+  &quot;last_page_url&quot;: &quot;http://localhost/api/v1/products?page=1&quot;,
+  &quot;links&quot;: [
+      {
+          &quot;url&quot;: null,
+          &quot;label&quot;: &quot;&amp;laquo; Previous&quot;,
+          &quot;page&quot;: null,
+          &quot;active&quot;: false
+      },
+      {
+          &quot;url&quot;: &quot;http://localhost/api/v1/products?page=1&quot;,
+          &quot;label&quot;: &quot;1&quot;,
+          &quot;page&quot;: 1,
+         &quot;active&quot;: true
+      },
+      {
+          &quot;url&quot;: null,
+          &quot;label&quot;: &quot;Next &amp;raquo;&quot;,
+          &quot;page&quot;: null,
+          &quot;active&quot;: false
+      }
+  ],
+  &quot;next_page_url&quot;: null,
+  &quot;path&quot;: &quot;http://localhost/api/v1/products&quot;,
+  &quot;per_page&quot;: 20,
+  &quot;prev_page_url&quot;: null,
+  &quot;to&quot;: 1,
+  &quot;total&quot;: 1
 }</code>
  </pre>
     </span>
@@ -361,7 +295,102 @@ You can check the Dev Tools console for debugging information.</code></pre>
     <br>
 <p>Example: <code>application/json</code></p>
             </div>
-                        </form>
+                            <h4 class="fancy-heading-panel"><b>Query Parameters</b></h4>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>q</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="q"                data-endpoint="GETapi-v1-products"
+               value="Laptop"
+               data-component="query">
+    <br>
+<p>Optional. Filter by category name. Example: <code>Laptop</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>category</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="category"                data-endpoint="GETapi-v1-products"
+               value="1"
+               data-component="query">
+    <br>
+<p>id Optional. Filter by category id. Example: <code>1</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>price_from</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="price_from"                data-endpoint="GETapi-v1-products"
+               value="100"
+               data-component="query">
+    <br>
+<p>Optional. Minimum price. Example: <code>100</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>price_to</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="price_to"                data-endpoint="GETapi-v1-products"
+               value="1000"
+               data-component="query">
+    <br>
+<p>Optional. Maximum price. Example: <code>1000</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>in_stock</code></b>&nbsp;&nbsp;
+<small>boolean</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <label data-endpoint="GETapi-v1-products" style="display: none">
+            <input type="radio" name="in_stock"
+                   value="1"
+                   data-endpoint="GETapi-v1-products"
+                   data-component="query"             >
+            <code>true</code>
+        </label>
+        <label data-endpoint="GETapi-v1-products" style="display: none">
+            <input type="radio" name="in_stock"
+                   value="0"
+                   data-endpoint="GETapi-v1-products"
+                   data-component="query"             >
+            <code>false</code>
+        </label>
+    <br>
+<p>Optional. Filter by stock availability. Example: <code>true</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>rating_from</code></b>&nbsp;&nbsp;
+<small>number</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="rating_from"                data-endpoint="GETapi-v1-products"
+               value="4"
+               data-component="query">
+    <br>
+<p>Optional. Minimum rating (0-5). Example: <code>4</code></p>
+            </div>
+                                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>sort</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="sort"                data-endpoint="GETapi-v1-products"
+               value="price_desc"
+               data-component="query">
+    <br>
+<p>Optional. Sort order. One of: price_asc, price_desc, rating_desc, newest. Example: <code>price_desc</code></p>
+            </div>
+                </form>
 
             
 
