@@ -22,6 +22,14 @@ final class ValidateProductFilterMiddleware
             'per_page' => 'nullable|integer|between:1,100',
         ]);
 
+        // При указании диапазона цен, проверяем, что "price_to" не менее "price_from"
+        $validator->after(function ($validator) {
+            $data = $validator->getData();
+            if (!empty($data['price_from']) && !empty($data['price_to']) && $data['price_to'] < $data['price_from']) {
+                $validator->errors()->add('price_to', 'The price to cannot be less than to price from.');
+            }
+        });
+
         if ($validator->fails()) {
             return response()->json([
                 'message' => 'Validation failed',

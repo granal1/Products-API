@@ -13,34 +13,34 @@ final class ProductService
 
         // Поиск по названию
         if ($request->filled('q')) {
-            $query->where('name', 'like', '%' . $request->q . '%');
+            $query->where('name', 'like', '%' . $request->input('q') . '%');
         }
 
         // Фильтр по цене
         if ($request->filled('price_from')) {
-            $query->where('price', '>=', $request->price_from);
+            $query->where('price', '>=', $request->input('price_from'));
         }
         if ($request->filled('price_to')) {
-            $query->where('price', '<=', $request->price_to);
+            $query->where('price', '<=', $request->input('price_to'));
         }
 
         // Фильтр по категории
         if ($request->filled('category_id')) {
-            $query->where('category_id', $request->category_id);
+            $query->where('category_id', $request->input('category_id'));
         }
 
         // Фильтр по наличию
         if ($request->filled('in_stock')) {
-            $query->where('in_stock', filter_var($request->in_stock, FILTER_VALIDATE_BOOLEAN));
+            $query->where('in_stock', filter_var($request->input('in_stock'), FILTER_VALIDATE_BOOLEAN));
         }
 
         // Фильтр по рейтингу
         if ($request->filled('rating_from')) {
-            $query->where('rating', '>=', $request->rating_from);
+            $query->where('rating', '>=', $request->input('rating_from'));
         }
 
         // Сортировка
-        $sort = $request->get('sort');
+        $sort = $request->input('sort');
         switch ($sort) {
             case 'price_asc':
                 $query->orderBy('price', 'asc');
@@ -59,7 +59,7 @@ final class ProductService
         }
 
         // Пагинация
-        $perPage = $request->get('per_page', 20);
+        $perPage = $request->input('per_page', 20);
         return $query->with('category')->paginate($perPage);
     }
 }
